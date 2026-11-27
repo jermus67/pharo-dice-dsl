@@ -10,10 +10,8 @@ Class {
 
 { #category : 'instance creation' }
 Die class >> withFaces: numberOfFaces [
-	| d |
-	d := self new.
-	d faces: numberOfFaces. 
-	^ d
+	
+	^ self new faces: numberOfFaces; yourself.
 ]
 
 { #category : 'accessing' }
@@ -33,7 +31,6 @@ Die >> initialize [
 
 	super initialize.
 	faces := 6.
-	^ self
 ]
 
 { #category : 'accessing' }
