@@ -33,6 +33,17 @@ Die >> initialize [
 	faces := 6.
 ]
 
+{ #category : 'printing' }
+Die >> printOn: aStream [
+
+	super printOn: aStream.
+	
+  aStream
+		nextPutAll: '(';
+		nextPutAll: faces asString;
+		nextPutAll: ')'
+]
+
 { #category : 'accessing' }
 Die >> roll [
 
