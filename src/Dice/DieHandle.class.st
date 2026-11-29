@@ -9,6 +9,19 @@ Class {
 }
 
 { #category : 'adding' }
+DieHandle >> + other [
+
+	| newHandle |
+	
+	newHandle := self class new.
+	
+	dices do: [ :each | newHandle addDie: (Die withFaces: each faces) ].
+	other dices do: [ :each | newHandle addDie: (Die withFaces: each faces) ].
+	
+	^ newHandle.
+]
+
+{ #category : 'adding' }
 DieHandle >> addDie: aDie [
 
 	dices add: aDie.
@@ -17,6 +30,12 @@ DieHandle >> addDie: aDie [
 { #category : 'accessing' }
 DieHandle >> diceNumber [
 	^ dices size
+]
+
+{ #category : 'private - accessing' }
+DieHandle >> dices [
+
+	^ dices
 ]
 
 { #category : 'initialization' }
