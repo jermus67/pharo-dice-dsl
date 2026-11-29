@@ -26,3 +26,9 @@ DieHandle >> initialize [
 	
 	dices := OrderedCollection new.
 ]
+
+{ #category : 'accessing' }
+DieHandle >> roll [
+
+	^ (dices collect: [ :dice | dice roll ]) sum
+]
